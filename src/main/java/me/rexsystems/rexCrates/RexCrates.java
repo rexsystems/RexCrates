@@ -14,9 +14,12 @@ import me.rexsystems.rexCrates.open.RewardGiver;
 import me.rexsystems.rexCrates.placed.PlacedCrates;
 import me.rexsystems.rexCrates.util.Messages;
 import org.bukkit.command.PluginCommand;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexCrates extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36001;
 
     private PluginConfig pluginConfig;
     private Messages messages;
@@ -64,6 +67,7 @@ public final class RexCrates extends JavaPlugin {
             getLogger().info("PlaceholderAPI expansion registered.");
         }
 
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexCrates enabled.");
     }
 
