@@ -1,0 +1,57 @@
+name: RexCrates
+version: '${project.version}'
+main: me.rexsystems.rexCrates.RexCrates
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Crates with keys, weighted rewards and opening animations
+website: https://rexsystems.me
+softdepend: [PlaceholderAPI]
+
+commands:
+  rexcrates:
+    description: RexCrates command
+    aliases: [crates, crate, rcrates]
+    usage: /rexcrates <help|list|preview|keys|give|take|open|set|remove|reload>
+
+permissions:
+  rexcrates.use:
+    description: Use help, list and see your own virtual keys
+    default: true
+  rexcrates.open:
+    description: Open a placed crate with a key
+    default: true
+  rexcrates.preview:
+    description: Open a crate preview
+    default: true
+  rexcrates.keys.others:
+    description: See another player's virtual keys
+    default: op
+  rexcrates.give:
+    description: Give physical or virtual keys
+    default: op
+  rexcrates.take:
+    description: Take virtual keys
+    default: op
+  rexcrates.forceopen:
+    description: Open a crate for a player without a key
+    default: op
+  rexcrates.set:
+    description: Turn a block into a crate or remove one
+    default: op
+  rexcrates.reload:
+    description: Reload RexCrates
+    default: op
+  rexcrates.admin:
+    description: Every RexCrates permission
+    default: op
+    children:
+      rexcrates.use: true
+      rexcrates.open: true
+      rexcrates.preview: true
+      rexcrates.keys.others: true
+      rexcrates.give: true
+      rexcrates.take: true
+      rexcrates.forceopen: true
+      rexcrates.set: true
+      rexcrates.reload: true

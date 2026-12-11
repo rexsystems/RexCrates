@@ -1,0 +1,182 @@
+# Crate definitions. Created once. Reload reads this file and does not overwrite it.
+#
+# Place a crate: look at any block and run /rexcrates set <crate>.
+# Right-click with a key to open. Left-click to see the rewards.
+#
+# Rewards are picked by weight. A reward with weight 30 in a crate whose weights add up to 100 has a 30% chance.
+# The preview works the chance out for you.
+#
+# A reward can give items, run console commands, or both.
+#   display      what the preview and the roll show
+#   items        items to give (any number, each with its own key)
+#   commands     run as console. {player}, {uuid} and {crate} are filled in
+#   give-display gives the display item itself. On by default when there are no items and no commands
+#   message      sent to the winner. Empty uses messages.reward from config.yml
+#   broadcast    sent to everyone. Empty sends nothing
+#   firework     launches a firework at the winner
+#
+# Items take: material, amount, name, lore, glow, custom-model-data, enchantments, hide-flags.
+#
+# open.animation: roll (spinning menu) or instant
+# open.tick-sound and open.win-sound take an enum name (UI_BUTTON_CLICK) or a key (entity.player.levelup)
+# hologram is a text display above the crate. It is off unless enabled is true.
+# particles: two particles circle the crate. type is a Bukkit particle name that needs no extra data.
+
+crates:
+  vote:
+    enabled: true
+    display-name: "<#f75634>Vote Crate"
+    key:
+      material: TRIPWIRE_HOOK
+      name: "<#f75634>Vote Key"
+      lore:
+        - "<gray>Right-click the <#f75634>Vote Crate <gray>to open."
+      glow: true
+    open:
+      animation: roll
+      title: "<dark_gray>Opening {crate}"
+      steps: 30
+      close-delay-ticks: 40
+      tick-sound: UI_BUTTON_CLICK
+      win-sound: ENTITY_PLAYER_LEVELUP
+    preview:
+      enabled: true
+      title: "<dark_gray>Rewards: {crate}"
+    hologram:
+      enabled: true
+      offset-y: 1.6
+      lines:
+        - "{crate}"
+        - "<gray>Right-click with a key"
+        - "<dark_gray>Left-click to preview"
+    particles:
+      enabled: true
+      type: END_ROD
+      period-ticks: 4
+      radius: 0.75
+    push-back: true
+    rewards:
+      diamonds:
+        weight: 30
+        display:
+          material: DIAMOND
+          amount: 3
+          name: "<aqua>3 Diamonds"
+      golden-apples:
+        weight: 30
+        display:
+          material: GOLDEN_APPLE
+          amount: 4
+          name: "<gold>4 Golden Apples"
+      money:
+        weight: 25
+        display:
+          material: SUNFLOWER
+          name: "<yellow>$5,000"
+          lore:
+            - "<gray>Added to your balance."
+        commands:
+          - "eco give {player} 5000"
+      pickaxe:
+        weight: 12
+        display:
+          material: DIAMOND_PICKAXE
+          name: "<#f75634>Vote Pickaxe"
+          enchantments:
+            efficiency: 5
+            unbreaking: 3
+        broadcast: "{prefix}<white>%player% <gray>won the {reward} <gray>from {crate}<gray>!"
+      totem:
+        weight: 3
+        display:
+          material: TOTEM_OF_UNDYING
+          name: "<light_purple>Totem of Undying"
+          glow: true
+        broadcast: "{prefix}<light_purple>%player% <gray>won a <light_purple>Totem of Undying <gray>({chance}%)!"
+        firework: true
+
+  legendary:
+    enabled: true
+    display-name: "<gradient:#ffb347:#f75634>Legendary Crate</gradient>"
+    key:
+      material: NETHER_STAR
+      name: "<gradient:#ffb347:#f75634>Legendary Key</gradient>"
+      lore:
+        - "<gray>Right-click the <gold>Legendary Crate <gray>to open."
+      glow: true
+    open:
+      animation: roll
+      title: "<dark_gray>Opening {crate}"
+      steps: 40
+      close-delay-ticks: 60
+      tick-sound: BLOCK_NOTE_BLOCK_HAT
+      win-sound: UI_TOAST_CHALLENGE_COMPLETE
+    preview:
+      enabled: true
+      title: "<dark_gray>Rewards: {crate}"
+    hologram:
+      enabled: true
+      offset-y: 1.6
+      lines:
+        - "{crate}"
+        - "<gray>{rewards} rewards inside"
+    particles:
+      enabled: true
+      type: FLAME
+      period-ticks: 3
+      radius: 0.8
+    push-back: true
+    rewards:
+      netherite:
+        weight: 40
+        display:
+          material: NETHERITE_INGOT
+          amount: 2
+          name: "<dark_red>2 Netherite Ingots"
+      elytra:
+        weight: 15
+        display:
+          material: ELYTRA
+          name: "<white>Elytra"
+        broadcast: "{prefix}<white>%player% <gray>pulled an <white>Elytra <gray>from {crate}<gray>!"
+        firework: true
+      kit:
+        weight: 40
+        display:
+          material: CHEST
+          name: "<gold>Legendary Kit"
+          lore:
+            - "<gray>Full diamond armor and a sword."
+        items:
+          helmet:
+            material: DIAMOND_HELMET
+            enchantments:
+              protection: 4
+          chestplate:
+            material: DIAMOND_CHESTPLATE
+            enchantments:
+              protection: 4
+          leggings:
+            material: DIAMOND_LEGGINGS
+            enchantments:
+              protection: 4
+          boots:
+            material: DIAMOND_BOOTS
+            enchantments:
+              protection: 4
+          sword:
+            material: DIAMOND_SWORD
+            name: "<gold>Legendary Blade"
+            enchantments:
+              sharpness: 5
+              fire_aspect: 2
+      rank:
+        weight: 5
+        display:
+          material: BEACON
+          name: "<light_purple>VIP Rank"
+          glow: true
+        commands:
+          - "lp user {player} parent add vip"
+        broadcast: "{prefix}<light_purple>%player% <gray>won the <light_purple>VIP Rank <gray>({chance}%)!"
+        firework: true

@@ -1,0 +1,87 @@
+# RexCrates configuration
+# Player-facing strings accept MiniMessage, legacy & codes, &#RRGGBB, and #RRGGBB.
+# This file is updated in place. crates.yml is not.
+
+config-version: 1
+
+settings:
+  # Right-click a crate while sneaking to skip the animation.
+  sneak-skips-animation: true
+  # Do not take a key when the player has no free inventory slot.
+  require-free-slot: true
+  # Use a virtual key when the player is not holding a physical key for that crate.
+  use-virtual-keys: true
+  # Left-click a crate to open its preview.
+  left-click-preview: true
+  # What a right-click without a key does: push, preview, or message.
+  no-key-action: push
+  push-back-strength: 0.8
+  # How often virtual keys and open counts are written to players.yml.
+  save-interval-seconds: 60
+
+gui:
+  filler: BLACK_STAINED_GLASS_PANE
+  pointer: LIME_STAINED_GLASS_PANE
+  # Border panes change color on every step of the roll.
+  rainbow-border: true
+  preview-previous: ARROW
+  preview-next: ARROW
+  # Added under each reward in the preview. {chance} and {weight} are filled in.
+  preview-chance-lines:
+    - ""
+    - "<gray>Chance: <white>{chance}%"
+
+messages:
+  prefix: "<gray>[<#f75634>RexCrates<gray>] "
+  no-permission: "{prefix}<red>You do not have permission to do that."
+  players-only: "{prefix}<red>Only players can do that."
+  reload: "{prefix}<green>Configuration reloaded."
+  help-header: "{prefix}<white>RexCrates"
+  help:
+    - "<gray>/rexcrates list <dark_gray>- <white>List crates"
+    - "<gray>/rexcrates preview <crate> <dark_gray>- <white>See a crate's rewards"
+    - "<gray>/rexcrates keys [player] <dark_gray>- <white>See virtual keys"
+    - "<gray>/rexcrates give <player|all> <crate> [amount] [physical|virtual] <dark_gray>- <white>Give keys"
+    - "<gray>/rexcrates take <player> <crate> <amount> <dark_gray>- <white>Take virtual keys"
+    - "<gray>/rexcrates open <crate> [player] <dark_gray>- <white>Open without a key"
+    - "<gray>/rexcrates set <crate> <dark_gray>- <white>Turn the block you look at into a crate"
+    - "<gray>/rexcrates remove <dark_gray>- <white>Remove the crate you look at"
+    - "<gray>/rexcrates reload <dark_gray>- <white>Reload config.yml and crates.yml"
+  unknown-crate: "{prefix}<red>Unknown crate <white>{id}<red>."
+  crate-disabled: "{prefix}<red>{crate} <red>is disabled right now."
+  no-rewards: "{prefix}<red>{crate} <red>has no rewards yet."
+  player-offline: "{prefix}<red>That player is not online."
+  player-unknown: "{prefix}<red>No player named <white>{player} <red>has joined before."
+  invalid-amount: "{prefix}<red><white>{amount} <red>is not a valid amount."
+  usage-give: "{prefix}<gray>Usage: <white>/rexcrates give <player|all> <crate> [amount] [physical|virtual]"
+  usage-take: "{prefix}<gray>Usage: <white>/rexcrates take <player> <crate> <amount>"
+  usage-open: "{prefix}<gray>Usage: <white>/rexcrates open <crate> [player]"
+  usage-set: "{prefix}<gray>Usage: <white>/rexcrates set <crate>"
+  usage-preview: "{prefix}<gray>Usage: <white>/rexcrates preview <crate>"
+  usage-keys: "{prefix}<gray>Usage: <white>/rexcrates keys <player>"
+  no-target-block: "{prefix}<red>Look at a block within 6 blocks."
+  already-a-crate: "{prefix}<yellow>That block is already the <white>{id} <yellow>crate."
+  not-a-crate: "{prefix}<red>That block is not a crate."
+  crate-set: "{prefix}<green>The block at <white>{x} {y} {z} <green>is now {crate}<green>."
+  crate-removed: "{prefix}<green>Removed the <white>{id} <green>crate."
+  crate-protected: "{prefix}<red>Crates can't be broken. Use <white>/rexcrates remove<red>."
+  keys-given: "{prefix}<green>Gave <white>{amount}x {crate} <green>key(s) to <white>{player}<green>."
+  keys-given-all: "{prefix}<green>Gave <white>{amount}x {crate} <green>key(s) to <white>{count} <green>player(s)."
+  keys-received: "{prefix}<gold>You received <white>{amount}x {crate} <gold>key(s)."
+  keys-received-virtual: "{prefix}<gold>You received <white>{amount}x {crate} <gold>virtual key(s)."
+  keys-taken: "{prefix}<green>Took <white>{amount}x {crate} <green>virtual key(s) from <white>{player}<green>."
+  keys-header: "{prefix}<white>Virtual keys of {player}"
+  keys-line: "<gray>{crate} <dark_gray>- <white>{amount}"
+  keys-empty: "{prefix}<gray>{player} has no virtual keys."
+  list-header: "{prefix}<white>Crates"
+  list-line: "<gray>{id} <dark_gray>- {crate} <dark_gray>(<white>{rewards} <gray>rewards<dark_gray>)"
+  list-empty: "{prefix}<gray>No crates are configured."
+  no-key: "{prefix}<red>You need a {crate} <red>key to open this."
+  already-opening: "{prefix}<yellow>You are already opening a crate."
+  inventory-full: "{prefix}<red>Free a slot in your inventory first."
+  preview-disabled: "{prefix}<red>{crate} <red>has no preview."
+  # Sent when a reward has no message of its own. {reward}, {crate} and {chance} are filled in.
+  reward: "{prefix}<green>You won {reward} <green>from {crate}<green>!"
+  preview-previous: "<gray>Previous page"
+  preview-next: "<gray>Next page"
+  preview-page: "<white>Page {page}/{pages}"
