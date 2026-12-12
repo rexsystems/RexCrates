@@ -1,0 +1,10 @@
+{
+  "title": "RexCrates",
+  "slug": "rexcrates",
+  "summary": "Crates for Paper, Purpur and Folia. Turn any block into a crate, open it with a physical or virtual key and watch the reward spin into place.",
+  "categories": [
+    "game-mechanics",
+    "utility"
+  ],
+  "min_game_version": "1.21"
+}
