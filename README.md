@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexCrates logo" width="128">
+</p>
+
 # RexCrates
 
 Crates for Paper, Purpur, and Folia. Turn any block into a crate, open it with a physical or virtual key, and watch the reward spin into place.
