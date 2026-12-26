@@ -1,0 +1,26 @@
+{
+  "name": "RexCrates",
+  "repo": "rexsystems/RexCrates",
+  "description": "Crates with keys, weighted rewards and opening animations",
+  "category": "gameplay",
+  "keywords": [
+    "crates",
+    "keys",
+    "rewards",
+    "lootbox"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
